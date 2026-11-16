@@ -39,17 +39,19 @@ withDefaults(defineProps<Props>(), {
   height: 30px;
   flex: 0 0 30px;
   place-items: center;
-  border: 1px solid rgb(255 255 255 / 70%);
-  border-radius: 8px;
-  background: linear-gradient(135deg, #38bdf8, #0d7fa8);
-  box-shadow: 0 4px 12px rgb(13 127 168 / 28%);
+  border: 1px solid rgb(255 255 255 / 28%);
+  border-radius: 10px;
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  box-shadow:
+    0 8px 18px -10px rgb(79 70 229 / 80%),
+    inset 0 1px 0 rgb(255 255 255 / 25%);
   color: #fff;
   font-size: 19px;
 }
 
 .footstat-brand-name {
   overflow: hidden;
-  color: #12263a;
+  color: #0f172a;
   font-size: 14px;
   font-weight: 750;
   text-overflow: ellipsis;

@@ -6,7 +6,7 @@ import { localStg } from '@/utils/storage';
 import { $t } from '@/locales';
 
 export function setupLoading() {
-  const themeColor = localStg.get('themeColor') || '#646cff';
+  const themeColor = localStg.get('themeColor') || '#4f46e5';
   const darkMode = localStg.get('darkMode') || false;
   const palette = getColorPalette(themeColor);
 

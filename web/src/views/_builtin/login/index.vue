@@ -38,13 +38,15 @@ const moduleMap: Record<UnionKey.LoginModule, LoginModule> = {
 const activeModule = computed(() => moduleMap[props.module || 'pwd-login']);
 
 const bgThemeColor = computed(() =>
-  themeStore.darkMode ? getPaletteColorByNumber(themeStore.themeColor, 600) : themeStore.themeColor
+  themeStore.darkMode
+    ? getPaletteColorByNumber(themeStore.themeColor, 600)
+    : mixColor('#ffffff', themeStore.themeColor, 0.06)
 );
 
 const bgColor = computed(() => {
   const COLOR_WHITE = '#ffffff';
 
-  const ratio = themeStore.darkMode ? 0.5 : 0.2;
+  const ratio = themeStore.darkMode ? 0.5 : 0.02;
 
   return mixColor(COLOR_WHITE, themeStore.themeColor, ratio);
 });

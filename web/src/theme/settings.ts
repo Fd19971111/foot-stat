@@ -4,13 +4,13 @@ export const themeSettings: App.Theme.ThemeSetting = {
   grayscale: false,
   colourWeakness: false,
   recommendColor: false,
-  themeColor: '#0d7fa8',
-  themeRadius: 6,
+  themeColor: '#4f46e5',
+  themeRadius: 8,
   otherColor: {
-    info: '#0e86b8',
-    success: '#159a9c',
-    warning: '#b67a20',
-    error: '#b94a48'
+    info: '#0ea5e9',
+    success: '#10b981',
+    warning: '#f59e0b',
+    error: '#f43f5e'
   },
   isInfoFollowPrimary: true,
   layout: {
@@ -68,21 +68,21 @@ export const themeSettings: App.Theme.ThemeSetting = {
     light: {
       colors: {
         container: 'rgb(255, 255, 255)',
-        layout: 'rgb(243, 248, 254)',
-        inverted: 'rgb(18, 44, 74)',
-        'base-text': 'rgb(18, 38, 58)'
+        layout: 'rgb(246, 248, 253)',
+        inverted: 'rgb(15, 23, 42)',
+        'base-text': 'rgb(15, 23, 42)'
       },
       boxShadow: {
-        header: '0 1px 2px rgb(22, 62, 105, 0.08)',
-        sider: '2px 0 8px 0 rgb(22, 62, 105, 0.06)',
-        tab: '0 1px 2px rgb(22, 62, 105, 0.06)'
+        header: '0 1px 0 rgb(15, 23, 42, 0.06)',
+        sider: '1px 0 0 rgb(15, 23, 42, 0.05)',
+        tab: '0 1px 2px rgb(15, 23, 42, 0.04)'
       }
     },
     dark: {
       colors: {
-        container: 'rgb(28, 28, 28)',
-        layout: 'rgb(18, 18, 18)',
-        'base-text': 'rgb(224, 224, 224)'
+        container: 'rgb(18, 26, 43)',
+        layout: 'rgb(11, 18, 32)',
+        'base-text': 'rgb(232, 238, 251)'
       }
     }
   }
@@ -94,25 +94,26 @@ export const themeSettings: App.Theme.ThemeSetting = {
  * If publish new version, use `overrideThemeSettings` to override certain theme settings
  */
 export const overrideThemeSettings: Partial<App.Theme.ThemeSetting> = {
-  themeColor: '#0d7fa8',
+  themeColor: '#4f46e5',
+  themeRadius: 8,
   otherColor: {
-    info: '#0e86b8',
-    success: '#159a9c',
-    warning: '#b67a20',
-    error: '#b94a48'
+    info: '#0ea5e9',
+    success: '#10b981',
+    warning: '#f59e0b',
+    error: '#f43f5e'
   },
   tokens: {
     light: {
       colors: {
         container: 'rgb(255, 255, 255)',
-        layout: 'rgb(243, 248, 254)',
-        inverted: 'rgb(18, 44, 74)',
-        'base-text': 'rgb(18, 38, 58)'
+        layout: 'rgb(246, 248, 253)',
+        inverted: 'rgb(15, 23, 42)',
+        'base-text': 'rgb(15, 23, 42)'
       },
       boxShadow: {
-        header: '0 1px 2px rgb(22, 62, 105, 0.08)',
-        sider: '2px 0 8px 0 rgb(22, 62, 105, 0.06)',
-        tab: '0 1px 2px rgb(22, 62, 105, 0.06)'
+        header: '0 1px 0 rgb(15, 23, 42, 0.06)',
+        sider: '1px 0 0 rgb(15, 23, 42, 0.05)',
+        tab: '0 1px 2px rgb(15, 23, 42, 0.04)'
       }
     }
   }

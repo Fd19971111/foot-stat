@@ -236,9 +236,12 @@ onMounted(loadBatches);
         <div class="fw-panel-body">
           <label class="fw-upload-zone" @dragover.prevent @drop.prevent="parseFile($event.dataTransfer?.files[0] ?? null)">
             <input type="file" accept=".csv,.xlsx,.xls" @change="parseFile(($event.target as HTMLInputElement).files?.[0] ?? null)" />
-            <span class="fw-upload-icon">↑</span><strong>{{ file?.name ?? (matches.length ? sourceName : '选择 CSV 或 Excel 文件') }}</strong><span>{{ parsing ? '正在解析文件…' : fetching ? '正在连接中国竞彩网…' : matches.length ? `已获取 ${matches.length} 场比赛` : '点击右上角从竞彩网获取，或拖放文件' }}</span><em>浏览文件</em>
+            <span class="fw-upload-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7 9m5-5 5 5" /><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" /></svg>
+            </span>
+            <strong>{{ file?.name ?? (matches.length ? sourceName : '选择 CSV 或 Excel 文件') }}</strong><span>{{ parsing ? '正在解析文件…' : fetching ? '正在连接中国竞彩网…' : matches.length ? `已获取 ${matches.length} 场比赛` : '点击右上角从竞彩网获取，或拖放文件' }}</span><em>浏览文件</em>
           </label>
-          <div v-if="errors.length" class="fw-notice" style="margin-top: 14px; border-color: rgb(185 74 72 / 28%); background: rgb(185 74 72 / 8%); color: var(--fw-red);">
+          <div v-if="errors.length" class="fw-notice is-warning" style="margin-top: 14px;">
             <strong>发现 {{ errors.length }} 项问题</strong><ul><li v-for="error in errors.slice(0, 8)" :key="error">{{ error }}</li></ul><span v-if="errors.length > 8">其余 {{ errors.length - 8 }} 项未显示</span>
           </div>
           <div v-else-if="matches.length" class="fw-notice" style="margin-top: 14px;">已就绪：{{ matches.length }} 场比赛（含 {{ resultCount }} 场已完赛历史赛果），核对下方表格后即可导入。</div>
@@ -269,7 +272,7 @@ onMounted(loadBatches);
 
     <section v-if="activeBatch" class="fw-panel">
       <div class="fw-panel-head"><div><h3>自动预测报告</h3><p>{{ activeBatch.fileName }} · {{ predictions.length }} 场 · 赔率校准 {{ marketCount }} 场 · 有历史样本 {{ historyCount }} 场</p></div><div class="fw-filters"><span class="fw-tag">预测仅供数据分析参考</span><RouterLink class="fw-link-button" to="/analysis">查看完整分析</RouterLink></div></div>
-      <div v-if="insufficientCount" class="fw-notice" style="margin: 0 18px 14px; border-color: rgb(167 107 23 / 32%); background: rgb(215 164 74 / 12%); color: var(--fw-amber);">
+      <div v-if="insufficientCount" class="fw-notice is-warning" style="margin: 0 20px 16px;">
         <strong>数据不足提示</strong>：{{ insufficientCount }} 场比赛既没有历史赛果，也没有胜平负赔率，预测只能退化为通用先验，结果会高度相似。建议导入带比分的历史 CSV，或导入带赔率的赛程后重新查看预测。
       </div>
       <div class="fw-table-wrap"><table class="fw-table"><thead><tr><th>比赛</th><th>最可能比分</th><th>预期进球</th><th>综合概率</th><th>大 2.5 球</th><th>数据依据</th></tr></thead><tbody>

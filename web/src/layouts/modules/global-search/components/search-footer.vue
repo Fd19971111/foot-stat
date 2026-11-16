@@ -25,9 +25,9 @@ defineOptions({ name: 'SearchFooter' });
 <style lang="scss" scoped>
 .operate-shadow {
   box-shadow:
-    inset 0 -2px #cdcde6,
+    inset 0 -2px rgb(0 0 0 / 10%),
     inset 0 0 1px 1px #fff,
-    0 1px 2px 1px #1e235a66;
+    0 1px 2px 1px rgb(0 0 0 / 14%);
 }
 
 .operate-item {
